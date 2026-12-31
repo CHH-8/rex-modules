@@ -9,7 +9,7 @@ WidgetMetadata = {
   description: "骨朵、平台剧场、流媒体 TOP 10、爱优腾芒哔看点、动画疯人气榜与新剧即将上线（上线日期/想看角标）",
   author: "𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖",
   site: "https://t.me/MakkaPakkaOvO",
-  version: "2.3.11",
+  version: "2.3.12",
   requiredVersion: "0.0.1",
 
   modules: [
@@ -18,7 +18,7 @@ WidgetMetadata = {
       description: "豆瓣實時熱門影劇綜",
       functionName: "loadDouban",
       type: "video",
-      cacheDuration: 43200,
+      cacheDuration: 3600,
       params: [
         {
           name: "channel",
@@ -67,7 +67,7 @@ WidgetMetadata = {
       description: "豆瓣實時熱門，简介替换为该条目的豆瓣热评",
       functionName: "loadDoubanComments",
       type: "video",
-      cacheDuration: 43200,
+      cacheDuration: 3600,
       params: [
         {
           name: "channel",
@@ -178,7 +178,7 @@ WidgetMetadata = {
       description: "網路平臺劇場榜單",
       functionName: "loadTheater",
       type: "video",
-      cacheDuration: 43200,
+      cacheDuration: 3600,
       params: [
         {
           name: "brand",
@@ -242,7 +242,7 @@ WidgetMetadata = {
       description: "Kinolights 韓國韓劇庫，支援類型與播出狀態篩選",
       functionName: "loadKinolightsKrDramas",
       type: "video",
-      cacheDuration: 43200,
+      cacheDuration: 3600,
       params: [
         {
           name: "category",
@@ -288,7 +288,7 @@ WidgetMetadata = {
       description: "Bangumi 實時熱榜",
       functionName: "loadBangumi",
       type: "video",
-      cacheDuration: 43200,
+      cacheDuration: 3600,
       params: [
         {
           name: "genre",
@@ -335,7 +335,7 @@ WidgetMetadata = {
       description: "最新芒果TV熱播劇集與綜藝",
       functionName: "loadMangoTV",
       type: "video",
-      cacheDuration: 43200,
+      cacheDuration: 3600,
       params: [
         {
           name: "sort_by",
@@ -484,7 +484,7 @@ WidgetMetadata = {
       functionName: "loadQqTeaserMerged",
       type: "video",
       // 数据每天 11:30 更新；芒果现场抓取较慢，保持 12 小时缓存，需要时由用户手动清理。
-      cacheDuration: 43200,
+      cacheDuration: 3600,
       params: [
         {
           name: "channel",

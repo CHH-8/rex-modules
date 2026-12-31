@@ -3,7 +3,7 @@ WidgetMetadata = {
     title: "影迷宝藏 | 系列与流派",
     author: "𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖",
     description: "聚合【系列电影大满贯】与【趣味流派探索】，一键补番，探索未知。",
-    version: "1.0.5", // 🚀 升级版本号：优化【趣味流派探索】的右上角菜单显示
+    version: "1.0.6", // 🚀 升级版本号：优化【趣味流派探索】的右上角菜单显示
     requiredVersion: "0.0.1",
     site: "https://t.me/MakkaPakkaOvO",
 
@@ -233,7 +233,7 @@ async function loadNicheGenre(params = {}) {
         "vote_count.gte": 50
     };
 
-    if (sort === "vote_average.desc") queryParams["vote_count.gte"] = 300;
+    if (sort === "vote_average.desc") queryParams["vote_count.gte"] = 100;
     if (mediaType === "tv" && sort.includes("primary_release_date")) queryParams.sort_by = "first_air_date.desc";
 
     try {

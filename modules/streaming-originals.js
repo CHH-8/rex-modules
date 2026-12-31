@@ -3,7 +3,7 @@ WidgetMetadata = {
     title: "流媒体·独家原创",
     author: "𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖",
     description: "发现Netflix/HBO/腾讯/B站等平台自制内容",
-    version: "1.0.6", // 🚀 升级版本号：将平台选择移至右上角下拉菜单
+    version: "1.0.7", // 🚀 升级版本号：将平台选择移至右上角下拉菜单
     requiredVersion: "0.0.1",
     site: "https://t.me/MakkaPakkaOvO",
 
@@ -99,7 +99,7 @@ async function loadPlatformOriginals(params = {}) {
     };
 
     if (genre) queryParams.with_genres = genre;
-    if (sortBy.includes("vote_average")) queryParams["vote_count.gte"] = 200;
+    if (sortBy.includes("vote_average")) queryParams["vote_count.gte"] = 50;
 
     try {
         const res = await Widget.tmdb.get("/discover/tv", { params: queryParams });

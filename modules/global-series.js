@@ -9,7 +9,7 @@ WidgetMetadata = {
     title: "全球影视专区",
     description: "自由切换全球十几个国家与地区，探索纯正的本土电影与剧集",
     author: "𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖",
-    version: "2.1.1", // 🚀 修复：精准绑定 sort_by 触发右上角下拉菜单
+    version: "2.1.2", // 🚀 修复：精准绑定 sort_by 触发右上角下拉菜单
     requiredVersion: "0.0.1",
     site: "https://t.me/MakkaPakkaOvO",
     modules: [
@@ -264,7 +264,7 @@ async function loadGlobalList(params) {
                 return 0;
             });
             
-            items = items.slice(0, 20);
+            items = items.slice(0, 40);
 
         } else {
             const endpoint = mediaType === "movie" ? "/discover/movie" : "/discover/tv";
@@ -354,7 +354,7 @@ async function loadGenreRank(params = {}) {
     if (originCountry) queryParams.with_origin_country = originCountry;
 
     if (sort_by === "rating") { // 👉 改为 sort_by
-        queryParams["vote_count.gte"] = 200; 
+        queryParams["vote_count.gte"] = 50; 
     } else {
         queryParams["vote_count.gte"] = 10; 
     }

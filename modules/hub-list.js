@@ -9,7 +9,7 @@ WidgetMetadata = {
   description: "骨朵、平台剧场、流媒体 TOP 10、爱优腾芒哔看点、动画疯人气榜与新剧即将上线（上线日期/想看角标）",
   author: "𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖",
   site: "https://t.me/MakkaPakkaOvO",
-  version: "2.3.10",
+  version: "2.3.11",
   requiredVersion: "0.0.1",
 
   modules: [
@@ -586,7 +586,7 @@ const Utils = {
   emptyTips: [{ id: "empty", type: "text", title: "⚠️ 加载失败", description: "请检查网络连线" }],
 
   async fetch(filename) {
-    const url = `https://raw.githubusercontent.com/MakkaPakka518/List/refs/heads/main/data/${filename}`;
+    const url = `https://raw.githubusercontent.com/MakkaPakka518/List/refs/heads/main/data/${filename}?t=${Date.now()}`;
     try {
       const resp = await Widget.http.get(url, { decodable: true });
       if (!resp?.data) return this.emptyTips;
@@ -634,6 +634,7 @@ const Utils = {
 
   paginate(list, pageNum, pageSize = 24) {
     if (!list || !Array.isArray(list)) return [];
+    list = list.filter((v,i,a)=>a.findIndex(x=>x&&v&&String(x.id)===String(v.id)&&x.title===v.title)===i);
     const p = parseInt(pageNum) || 1;
     const start = (p - 1) * pageSize;
     return list.slice(start, start + pageSize);

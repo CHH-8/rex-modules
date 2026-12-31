@@ -9,7 +9,7 @@ WidgetMetadata = {
   description: "骨朵、平台剧场、流媒体 TOP 10、爱优腾芒哔看点、动画疯人气榜与新剧即将上线（上线日期/想看角标）",
   author: "𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖",
   site: "https://t.me/MakkaPakkaOvO",
-  version: "2.3.12",
+  version: "2.3.13",
   requiredVersion: "0.0.1",
 
   modules: [
@@ -654,6 +654,46 @@ const Utils = {
   }
 };
 
+
+// 豆瓣榜单源数据有上限（国产剧46/韩剧23）；排完后接 TMDB 同地区剧集补齐翻页。
+const DOUBAN_CHANNEL_COUNTRY = { tv_domestic: "CN", tv_korean: "KR", tv_american: "US", tv_japanese: "JP" };
+async function doubanPageWithTmdbFill(params, data) {
+  let list = data?.[params.channel] || [];
+  list = Utils.sortList(list, params.sort_type);
+  list = list.filter((v,i,a)=>a.findIndex(x=>x&&v&&String(x.id)===String(v.id)&&x.title===v.title)===i);
+  const pageNum = parseInt(params.page) || 1, pageSize = 24;
+  const start = (pageNum - 1) * pageSize;
+  let page = list.slice(start, start + pageSize);
+  const country = DOUBAN_CHANNEL_COUNTRY[params.channel];
+  if (!country || page.length >= pageSize) return page;
+  const need = pageSize - page.length;
+  const supplementStart = Math.max(0, start - list.length);
+  const seen = new Set(list.map(x => String(x.id)));
+  const sortMap = { recent: "first_air_date.desc", updated: "first_air_date.desc", rating: "vote_average.desc" };
+  const collected = [];
+  try {
+    for (let tp = 1; tp <= 10 && collected.length < supplementStart + need; tp++) {
+      const qp = { language: "zh-CN", page: tp, with_origin_country: country,
+        sort_by: sortMap[params.sort_type] || "popularity.desc", include_adult: false };
+      if (params.sort_type === "rating") qp["vote_count.gte"] = 10;
+      if (qp.sort_by === "first_air_date.desc") qp["first_air_date.lte"] = new Date().toISOString().split("T")[0];
+      const res = await Widget.tmdb.get("/discover/tv", { params: qp });
+      const results = res?.results || [];
+      if (!results.length) break;
+      for (const it of results) {
+        if (seen.has(String(it.id))) continue;
+        seen.add(String(it.id));
+        collected.push({ id: String(it.id), mediaType: "tv", title: it.name || it.original_name || "",
+          description: it.overview || "", genreTitle: "", releaseDate: it.first_air_date || "",
+          posterPath: it.poster_path ? `https://image.tmdb.org/t/p/w500${it.poster_path}` : "",
+          backdropPath: it.backdrop_path ? `https://image.tmdb.org/t/p/w780${it.backdrop_path}` : "",
+          rating: it.vote_average || 0, episodeText: "" });
+      }
+    }
+  } catch (e) { console.warn("[douban-fill] TMDB supplement failed:", e.message || e); }
+  return page.concat(collected.slice(supplementStart, supplementStart + need));
+}
+
 /**
  * 模块 1：加载豆瓣榜单
  */
@@ -661,9 +701,7 @@ async function loadDouban(params = {}) {
   const data = await Utils.fetch("douban-hot.json");
   if (data === Utils.emptyTips) return data;
 
-  let list = data?.[params.channel] || [];
-  list = Utils.sortList(list, params.sort_type); // 直接同步调用，不再 await
-  const page = Utils.paginate(list, params.page);
+  const page = await doubanPageWithTmdbFill(params, data);
   if (params.airing !== "on") return Utils.toVideoItems(page);
   return page.map(raw => {
     const item = Utils.toVideoItem(raw);
@@ -688,12 +726,10 @@ async function loadDoubanComments(params = {}) {
   const data = await Utils.fetch("douban-hot.json");
   if (data === Utils.emptyTips) return data;
 
-  let list = data?.[params.channel] || [];
-  list = Utils.sortList(list, params.sort_type);
   const comments = data?.comments || {};
   // tmdb 类型会被宿主用官方简介覆盖 description；这里改用 url 类型自带字段，
   // 热评才能原样进入卡片，同时保留原始 tmdb ID 供详情页还原。
-  return (Utils.paginate(list, params.page) || []).map(raw => {
+  return ((await doubanPageWithTmdbFill(params, data)) || []).map(raw => {
     if (!raw || raw.type === "text") return raw;
     const mediaType = raw.mediaType || "tv";
     const tmdbId = Number(raw.tmdbId || raw.id);

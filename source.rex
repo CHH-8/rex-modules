@@ -1,0 +1,1 @@
+{"description":"蔡大爷自用 Rex 模块源","icon":"","logo":"","name":"cai-rex-modules","title":"蔡大爷自用源","widgets":[{"author":"MakkaPakka518（角标补丁版，自用改）","description":"终极聚合自用版：基于角标补丁版 1.4.12，修全球影剧类别砍半、评分排序，投票门槛下调","icon":"","id":"rex.ultime.patched","requiredVersion":"0.0.1","title":"终极聚合（角标补丁版）","url":"https://rex.700005.xyz/modules/ultime.js","version":"1.4.13"}]}

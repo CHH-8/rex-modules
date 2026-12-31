@@ -1,10 +1,10 @@
 /**
- * 蔡大爷自用版 v1.4.13：基于角标补丁版 1.4.12（fork 自 MakkaPakka·终极聚合 1.4.0）
+ * 蔡大爷自用版 v1.4.14：基于角标补丁版 1.4.12（fork 自 MakkaPakka·终极聚合 1.4.0）
  * 自用改动：全球影剧类别「全部」不再砍半（影/剧各取 1 页合并全留 40 条）；
  * 评分排序改用真实 vote_average；投票数门槛下调（类别榜 200/10→50/1、年度最佳 500→100、奥斯卡 1000→300），减少小众片被过滤。
  */
 /**
- * 终极聚合（角标补丁版）rex.ultime.patched v1.4.1
+ * 终极聚合（角标补丁版）id 改为 super_ultime_media_hub_makka 以匹配首页引用（v1.4.14）
  * fork 自 MakkaPakka·终极聚合 1.4.0（raw 见 EXPERIENCE 13.16）
  * 改动：入口标题/functionName/params 原样保留；WidgetMetadata 移至文件开头（官方校验要求，年份选项内联为字面量）；
  * identityRoute 改为 enrichRoute，经 UltimeInfo 富集（TMDB 总集数/当前集数/评分）后转 url 型输出角标字段，
@@ -17,11 +17,11 @@
 // 2. 终极聚合版 Widget Metadata (史诗七大阵营)
 // =========================================================================
 var WidgetMetadata = {
-    id: "rex.ultime.patched",
+    id: "super_ultime_media_hub_makka",
     title: "终极聚合（角标补丁版）",
     description: "动漫、影剧、综艺、流行风向与平台分流一网打尽（角标补丁版，基于上游 1.4.0：补 TMDB 总集数/当前集数/评分，列表副标题剧集年月+集数、电影年月+评分）",
     author: "𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖",
-    version: "1.4.13",
+    version: "1.4.14",
     requiredVersion: "0.0.1",
     site: "https://t.me/MakkaPakkaOvO",
 

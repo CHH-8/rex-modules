@@ -6,7 +6,7 @@
 
 - `upstream/makka-ultime-1.4.0.js` — MakkaPakka「终极聚合」原版 1.4.0 原样存档（取自 rex.778477.xyz 模块 raw）。原仓库：https://github.com/MakkaPakka518/FW
 - `patched/ultime-patched-1.4.12.js` — q1azq1a/catpaw 角标补丁版 1.4.12 原样存档。来源：https://github.com/q1azq1a/catpaw
-- `modules/ultime.js` — 自用正式版（基于补丁版 1.4.12，改动见文件头注释），模块 id `rex.ultime.patched`
+- `modules/ultime.js` — 自用正式版（基于补丁版 1.4.12，改动见文件头注释），模块 id `super_ultime_media_hub_makka`（与首页引用一致）
 - `source.rex` — Rex 订阅清单，模块地址指向自有域名分发
 
 ## 订阅
